@@ -6,6 +6,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.resources.Identifier;
 import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,11 +21,13 @@ public class CrimsonFlowBlade implements ClientModInitializer {
         ModuleManager.init();
         LOGGER.info("CrimsonFlowBlade loaded");
 
+        Identifier categoryId = Identifier.fromNamespaceAndPath(MOD_ID, "menu");
+
         menuKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.crimsonflowblade.menu",
                 InputConstants.Type.KEYSYM,
                 GLFW.GLFW_KEY_R,
-                new KeyMapping.Category("category.crimsonflowblade") // Đã sửa thành Category
+                new KeyMapping.Category(categoryId)
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
