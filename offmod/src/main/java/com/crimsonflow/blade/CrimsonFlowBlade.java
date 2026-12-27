@@ -1,10 +1,11 @@
 package com.crimsonflow.blade;
 
+import com.crimsonflow.blade.gui.MenuScreen;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-import net.minecraft.client.option.KeyBinding;
-import net.minecraft.client.util.InputUtil;
+import net.minecraft.client.KeyMapping;
 import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,23 +13,25 @@ import org.slf4j.LoggerFactory;
 public class CrimsonFlowBlade implements ClientModInitializer {
     public static final String MOD_ID = "crimsonflowblade";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
-    public static KeyBinding menuKeyBinding;
+    public static KeyMapping menuKey;
 
     @Override
     public void onInitializeClient() {
         ModuleManager.init();
         LOGGER.info("CrimsonFlowBlade loaded");
 
-        menuKeyBinding = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+        menuKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.crimsonflowblade.menu",
-                InputUtil.Type.KEYSYM,
+                InputConstants.Type.KEYSYM,
                 GLFW.GLFW_KEY_R,
                 "category.crimsonflowblade"
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (menuKeyBinding.wasPressed()) {
-                client.setScreen(new com.crimsonflow.blade.gui.MenuScreen());
+            while (menuKey.consumeClick()) {
+                if (client.screen == null) {
+                    client.setScreen(new MenuScreen());
+                }
             }
         });
     }
