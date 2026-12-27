@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "crimsonflowblade",
+  "version": "${version}",
+  "name": "CrimsonFlowBlade",
+  "description": "Client-side Hitbox & ESP",
+  "environment": "client",
+  "entrypoints": { "client": ["com.crimsonflow.blade.CrimsonFlowBlade"] },
+  "mixins": ["crimsonflowblade.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.21.11",
+    "fabric-api": "*"
+  }
+}
