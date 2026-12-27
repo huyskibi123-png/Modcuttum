@@ -24,7 +24,7 @@ public class CrimsonFlowBlade implements ClientModInitializer {
                 "key.crimsonflowblade.menu",
                 InputConstants.Type.KEYSYM,
                 GLFW.GLFW_KEY_R,
-                "category.crimsonflowblade"
+                new KeyMapping.Category("category.crimsonflowblade") // Đã sửa thành Category
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
