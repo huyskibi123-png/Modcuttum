@@ -3,7 +3,7 @@
   "id": "crimsonflowblade",
   "version": "${version}",
   "name": "CrimsonFlowBlade",
-  "description": "Client-side Hitbox & ESP",
+  "description": "Client-side Hitbox",
   "environment": "client",
   "entrypoints": { "client": ["com.crimsonflow.blade.CrimsonFlowBlade"] },
   "mixins": ["crimsonflowblade.mixins.json"],
