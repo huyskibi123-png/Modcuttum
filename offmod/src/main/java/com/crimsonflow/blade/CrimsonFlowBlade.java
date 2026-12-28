@@ -1,6 +1,7 @@
 package com.crimsonflow.blade;
 
 import com.crimsonflow.blade.gui.MenuScreen;
+import com.crimsonflow.blade.module.SmartWebHelper;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -19,7 +20,7 @@ public class CrimsonFlowBlade implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ModuleManager.init();
-        LOGGER.info("CrimsonFlowBlade loaded");
+        LOGGER.info("OpsevanCrimsonFlowBlade loaded");
 
         Identifier categoryId = Identifier.fromNamespaceAndPath(MOD_ID, "menu");
 
@@ -36,6 +37,7 @@ public class CrimsonFlowBlade implements ClientModInitializer {
                     client.setScreen(new MenuScreen());
                 }
             }
+            SmartWebHelper.tick();
         });
     }
 }
