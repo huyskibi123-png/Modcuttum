@@ -15,13 +15,13 @@ public class SmartWebHelper {
 
         String currentItem = mc.player.getMainHandItem().getItem().toString().toLowerCase();
         if (currentItem.contains("sword") || currentItem.contains("axe")) {
-            ModuleManager.hitbox.setLastWeaponSlot(mc.player.getInventory().selected);
+            ModuleManager.hitbox.setLastWeaponSlot(mc.player.getInventory().getSelectedSlot());
         }
 
         if (ModuleManager.hitbox.isAutoSwapWeb() && !mc.player.getMainHandItem().is(Items.COBWEB)) {
             int webSlot = findWebSlot(mc);
             if (webSlot != -1) {
-                mc.player.getInventory().selected = webSlot;
+                mc.player.getInventory().setSelectedSlot(webSlot);
             } else {
                 return;
             }
@@ -47,7 +47,7 @@ public class SmartWebHelper {
                         new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(placePos), net.minecraft.core.Direction.UP, placePos, false));
 
                 if (ModuleManager.hitbox.isAutoSwapWeb() && ModuleManager.hitbox.getLastWeaponSlot() != -1) {
-                    mc.player.getInventory().selected = ModuleManager.hitbox.getLastWeaponSlot();
+                    mc.player.getInventory().setSelectedSlot(ModuleManager.hitbox.getLastWeaponSlot());
                 }
             }
         }
