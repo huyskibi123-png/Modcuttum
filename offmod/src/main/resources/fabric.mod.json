@@ -3,7 +3,7 @@
   "id": "crimsonflowblade",
   "version": "${version}",
   "name": "OpsevanCrimsonFlowBlade",
-  "description": "OpsevanCrimsonFlowBlade - Client-side Hitbox & Smart Web",
+  "description": "OpsevanCrimsonFlowBlade Client",
   "authors": ["Opsevan"],
   "environment": "client",
   "entrypoints": {
