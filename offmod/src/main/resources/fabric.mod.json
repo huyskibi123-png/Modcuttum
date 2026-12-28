@@ -3,9 +3,12 @@
   "id": "crimsonflowblade",
   "version": "${version}",
   "name": "OpsevanCrimsonFlowBlade",
-  "description": "Client-side Hitbox",
+  "description": "OpsevanCrimsonFlowBlade - Client-side Hitbox & Smart Web",
+  "authors": ["Opsevan"],
   "environment": "client",
-  "entrypoints": { "client": ["com.crimsonflow.blade.CrimsonFlowBlade"] },
+  "entrypoints": {
+    "client": ["com.crimsonflow.blade.CrimsonFlowBlade"]
+  },
   "mixins": ["crimsonflowblade.mixins.json"],
   "depends": {
     "fabricloader": ">=0.16.10",
