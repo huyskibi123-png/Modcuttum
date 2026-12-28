@@ -22,7 +22,6 @@ public class CrimsonFlowBlade implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player == null) return;
 
-            // Mở Menu bằng phím R
             if (InputConstants.isKeyDown(client.getWindow(), GLFW.GLFW_KEY_R)) {
                 if (!menuOpen) {
                     client.setScreen(new MenuScreen());
