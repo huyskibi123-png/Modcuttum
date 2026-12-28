@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "crimsonflowblade",
   "version": "${version}",
-  "name": "CrimsonFlowBlade",
+  "name": "OpsevanCrimsonFlowBlade",
   "description": "Client-side Hitbox",
   "environment": "client",
   "entrypoints": { "client": ["com.crimsonflow.blade.CrimsonFlowBlade"] },
